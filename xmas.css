@@ -1,0 +1,134 @@
+/* 크리스마스 하루판 — 색과 장식만 덮어쓴다. 판정·규칙·배치 크기는 건드리지 않는다.
+   xmas-c 산타 공방(기본) · xmas-a 과자 왕국(층 쌓기·방울 고르기) · xmas-b 눈 내리는 밤(컬링) */
+body.xmas { --x-red: #c8101a; --x-red2: #8f0a12; --x-gold: #eab757; --x-green: #13543d;
+            --x-cream: #fff4dc; --x-walnut: #60331e; }
+
+/* ── 시작 버튼 ── 테두리 두께(2px)는 그대로 두고 색과 그림자만 바꾼다 */
+body.xmas .btn:not(.home) {
+  --btn-1: #e3232b; --btn-2: #a50d15; position: relative;
+  border-color: var(--x-gold); text-shadow: 0 2px 0 rgba(90, 0, 6, .55);
+  box-shadow: 0 0 0 2px #9a6a1e, 0 5px 0 2px #6d070d, 0 16px 26px -12px rgba(60, 0, 0, .7);
+}
+body.xmas .btn:not(.home)::before {
+  content: ""; position: absolute; pointer-events: none;
+  background: center / contain no-repeat;
+}
+body.xmas-c .btn:not(.home)::before {
+  left: -30px; top: -8px; width: 66px; height: 58px;
+  background-image: url('assets/_xmas/btn-ribbon.webp');
+}
+body.xmas-a .btn:not(.home) {
+  border-color: #fff; border-style: dashed;
+  box-shadow: 0 0 0 3px #a50d15, 0 16px 26px -12px rgba(90, 10, 30, .6);
+}
+body.xmas-a .btn:not(.home)::before {
+  left: -24px; top: -9px; width: 50px; height: 50px;
+  background-image: url('assets/_xmas/btn-candy.webp');
+}
+body.xmas-b .btn:not(.home)::before {
+  left: -5px; right: -5px; top: -8px; height: 17px;
+  background-image: url('assets/_xmas/btn-snow.webp'); background-size: 100% 100%;
+}
+
+/* 홈화면 버튼 */
+body.xmas-c .btn.home { background: linear-gradient(145deg, #1f7a55, #0f4a35);
+  border-color: var(--x-gold); box-shadow: 0 8px 16px -10px rgba(0, 40, 20, .8); }
+body.xmas-b .btn.home { background: linear-gradient(145deg, #2a3f9a, #19284f);
+  border-color: #ffd688; box-shadow: 0 8px 16px -10px rgba(5, 10, 40, .9); }
+body.xmas-a .btn.home { background: linear-gradient(145deg, #1f7a55, #0f4a35);
+  border-color: #fff; box-shadow: 0 8px 16px -10px rgba(0, 40, 20, .8); }
+
+/* ── 상단 바 · 안내줄 · 소리 단추 ── */
+body.xmas .titles p, body.xmas .back { color: rgba(255, 244, 220, .82); }
+body.xmas-c .stage::before { background: linear-gradient(180deg, rgba(50, 18, 0, .08) 0%, rgba(50, 18, 0, 0) 30%,
+                             rgba(50, 18, 0, .05) 62%, rgba(50, 18, 0, .24) 100%); }
+body.xmas-c .topbar { background: rgba(19, 84, 61, .88); border-bottom: 2px solid var(--x-gold); }
+body.xmas-a .topbar { background: rgba(120, 26, 40, .78); border-bottom: 2px solid rgba(255, 244, 220, .85); }
+body.xmas-b .topbar { background: rgba(16, 26, 62, .72); border-bottom: 1px solid rgba(255, 214, 136, .6); }
+body.xmas-c .status, body.xmas-c .ratio { background: rgba(96, 51, 30, .84); color: var(--x-cream); }
+body.xmas-b .status, body.xmas-b .ratio { background: rgba(25, 40, 79, .84); color: #e7eeff; }
+body.xmas .status:empty, body.xmas .ratio:empty { background: transparent; }
+body.xmas .topbar .mute { background: var(--x-cream); border: 2px solid var(--x-gold); color: var(--x-red); }
+body.xmas .topbar .mute:hover { background: #fff; color: var(--x-red2); }
+
+/* ── 성공 · 실패 칸 ── 밝은 눈밭·하늘 위에서도 읽히도록 바탕을 채운다 (칸 크기는 그대로) */
+body.xmas .verdict.ok .mark { background: rgba(9, 74, 48, .93); border-color: #7be0a8; color: #f2fff7; }
+body.xmas .verdict.fail .mark { background: rgba(74, 16, 22, .93); border-color: #f0c9a0; color: #fff4dc; }
+body.xmas .verdict .detail { color: #fff; -webkit-text-stroke: 5px rgba(62, 22, 12, .88); paint-order: stroke fill;
+  text-shadow: 0 3px 8px rgba(50, 15, 5, .45); }
+
+/* ── 소리 창 ── */
+body.xmas .sndpanel { background: rgba(15, 58, 42, .97); border-color: var(--x-gold); }
+body.xmas .sndmute .nm, body.xmas .sndrow .nm { color: var(--x-cream); }
+body.xmas .sndrow .pc { color: rgba(255, 244, 220, .85); }
+body.xmas .sndmute.on .sw { background: var(--x-red); border-color: var(--x-red); }
+body.xmas .sndrow input:not(.zero)::-webkit-slider-thumb { background: var(--x-red); border-color: #fff; }
+body.xmas .sndrow input:not(.zero)::-moz-range-thumb { background: var(--x-red); border-color: #fff; }
+
+/* ── 규칙 카드 ── */
+body.xmas .rules.card { background: rgba(255, 244, 220, .95); }
+body.xmas .rules h2 { color: var(--x-red); font-size: 14px; font-weight: 800; }
+body.xmas .rules li { color: #4a2a18; }
+body.xmas .rules li::before { color: var(--x-red); }
+body.xmas .rules li:has(b), body.xmas .rules li:has(b)::before, body.xmas .rules li b { color: #077246; }
+body.xmas .rules.card::after {
+  content: ""; position: absolute; right: -16px; top: -18px; width: 62px; height: 44px;
+  pointer-events: none; background: url('assets/_xmas/card-holly.webp') center / contain no-repeat;
+}
+body.xmas-c .rules.card { border: 2px solid var(--x-gold);
+  box-shadow: 0 0 0 3px var(--x-green), 0 0 0 5px var(--x-gold), 0 16px 26px -12px rgba(30, 10, 0, .65); }
+body.xmas-a .rules.card { border: 3px solid #c98949;
+  box-shadow: inset 0 0 0 3px #fff, 0 14px 24px -12px rgba(120, 50, 40, .55); }
+body.xmas-a .rules.card::after { background-image: url('assets/_xmas/card-holly-a.webp'); }
+body.xmas-b .rules.card { border: 2px solid #ffd688; box-shadow: 0 16px 26px -12px rgba(5, 10, 40, .75); }
+body.xmas-b .rules.card::before {
+  content: ""; position: absolute; left: -5px; right: -5px; top: -12px; height: 22px; pointer-events: none;
+  background: url('assets/_xmas/btn-snow.webp') center / 100% 100% no-repeat;
+}
+
+/* ── 롤케이크: 초콜릿 위에서도 기준선이 보이도록 흰 테두리 ── */
+body.xmas .cake .guide { box-shadow: 0 0 0 1px rgba(255, 255, 255, .7); }
+body.xmas .cake .guide.on { box-shadow: 0 0 0 1.5px #fff, 0 0 14px 2px rgba(255, 70, 45, .95); }
+body.xmas .cake .guide.done { box-shadow: none; background: rgba(255, 244, 220, .75); }
+
+/* ── 방울 고르기: 둥근 방울 + 금색 뚜껑. 색이 칠해지는 면적은 원래 콩과 같다(약 877px²) ── */
+body.xmas .cell { height: 33.5px; margin: -1.25px 0; position: relative; }
+body.xmas .cell::after {
+  content: ""; position: absolute; left: 50%; top: -6px; width: 33.5px; height: 33.5px;
+  transform: translateX(-50%); pointer-events: none;
+  background: url('assets/_xmas/ornament-cap.webp') center / contain no-repeat;
+}
+
+/* ── 콩콩: 게임판 바깥 ── */
+body.xmas-crossing .stage { background: #3a1a10 url('assets/crossing/frame-bg.webp') center / cover no-repeat; }
+
+/* ── 첫 화면 ── */
+body.xmas .hub { --pink: #c8101a; --pink-soft: #eab757; --plum: #4a2512; }
+body.xmas .hub::-webkit-scrollbar-thumb { background: rgba(120, 40, 10, .4); background-clip: content-box; }
+body.xmas .hub h1 { background: linear-gradient(#e3232b, #a50d15); border: 3px solid var(--x-gold);
+  box-shadow: 0 6px 0 #6d070d, 0 14px 24px -10px rgba(60, 10, 0, .7); text-shadow: 0 2px 0 #6d070d; }
+body.xmas .hub .lead { color: var(--x-walnut); background: var(--x-cream); border: 2px solid var(--x-gold); }
+body.xmas .hub .modes { background: var(--x-cream); border-color: var(--x-gold); }
+body.xmas .hub .modes button { color: var(--x-walnut); }
+body.xmas .hub .modes button:hover { color: var(--x-red); }
+body.xmas .hub .modes button.on, body.xmas .hub .modes button.on:hover { color: #fff; background: var(--x-red); }
+body.xmas .hub .mute { background: var(--x-cream); border-color: var(--x-gold); color: var(--x-red); }
+body.xmas .hub .note { color: var(--x-cream); text-shadow: 0 1px 3px rgba(50, 15, 0, .95); }
+body.xmas .hub .note b { color: #ffe08a; }
+body.xmas .hub .reset, body.xmas .hub .reset:hover { color: var(--x-walnut); background: var(--x-cream); border-color: var(--x-gold); }
+body.xmas .hub .game.card { background: rgba(255, 244, 220, .97); border: 3px solid var(--x-gold);
+  box-shadow: inset 0 0 0 3px var(--x-green), 0 12px 20px -10px rgba(50, 20, 0, .75); }
+body.xmas .hub .game.card::after {
+  content: ""; position: absolute; left: 8px; top: 8px; width: 42px; height: 30px; pointer-events: none;
+  background: url('assets/_xmas/card-holly.webp') center / contain no-repeat; transform: scaleX(-1);
+}
+body.xmas .hub .game.spot { border-color: #fff;
+  box-shadow: inset 0 0 0 3px var(--x-green), 0 0 0 4px var(--x-red), 0 0 22px rgba(255, 210, 110, .95); }
+body.xmas .hub .game.won, body.xmas .hub .game:hover { border-color: var(--x-red); }
+body.xmas .merry {
+  position: absolute; left: calc(50% + 138px); top: 22px; width: 190px; height: 45px; z-index: 2;
+  display: grid; place-items: center; padding-bottom: 7px; transform: rotate(-6deg);
+  font-size: 17px; font-weight: 900; letter-spacing: -.3px; color: #ffe9a8; text-shadow: 0 2px 0 #6d070d;
+  background: url('assets/_xmas/title-ribbon.webp') center / 100% 100% no-repeat; pointer-events: none;
+}
+body.xmas #ver { color: var(--x-cream); opacity: .7; }
