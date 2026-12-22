@@ -539,7 +539,7 @@ const Sound = (() => {
     let n = 1 + Math.floor(Math.random() * 묶음곡수);
     if (n === 앞곡) n = (n % 묶음곡수) + 1;
     받는중 = true;
-    fetch("assets/_sounds/bgm/캐롤_" + 묶음 + "_" + n + ".mp3?v=309")
+    fetch("assets/_sounds/bgm/캐롤_" + 묶음 + "_" + n + ".mp3?v=310")
       .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
       .then((b) => c.decodeAudioData(b))
       .then((buf) => {
